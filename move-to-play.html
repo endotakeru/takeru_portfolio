@@ -70,11 +70,16 @@
       <p>The design was constrained on three axes from the brief, all of which shaped the electronics: accessible off-the-shelf parts, a build durable enough to be thrown around, and an assembly simple enough for volunteers with no electronics experience.</p>
 
       <h3>The activation demo</h3>
-      <p>My piece was the demo that proves the activation path works end to end. It is a two-part link: a trigger the child can reach, and a receiver that drives a relay across the toy's switch.</p>
+      <p>The activation path is a two-part link, and the team proved it with two bench demos on the day: <strong>Demo 1</strong>, the trigger the child can reach, and <strong>Demo 2</strong>, the receiver that drives a relay across the toy's own switch. Demo 1 was my piece.</p>
 
       <figure class="robot-hero">
-        <img src="assets/move-to-play/demo-build.webp" alt="The Demo 1 build: a plush school bus toy wired through a relay module to an Arduino Uno on a prototyping shield, with the IR remote used to trigger it">
-        <figcaption>Fig. 2: The demo I built. The Arduino decodes a trigger, closes the blue relay, and the yellow leads carry that closure to the toy's own switch contacts. The handheld remote stands in for the shake transmitter, which was still a bench circuit at the end of the day.</figcaption>
+        <img src="assets/move-to-play/demo-1.webp" alt="Demo 1: an ESP32 development board powered from a 9 V battery, with a small sensor breakout on a mini breadboard">
+        <figcaption>Fig. 2: Demo 1, the trigger side. An ESP32 on a 9 V supply with the sensor breakout that detects the movement, built on the bench during the day.</figcaption>
+      </figure>
+
+      <figure class="robot-hero">
+        <img src="assets/move-to-play/demo-build.webp" alt="Demo 2: a plush school bus toy wired through a relay module to an Arduino Uno on a prototyping shield, with the IR remote used to trigger it">
+        <figcaption>Fig. 3: Demo 2, the toy side. The Arduino decodes a trigger, closes the blue relay, and the yellow leads carry that closure to the toy's own switch contacts. The handheld remote stands in for the finished transmitter.</figcaption>
       </figure>
 
       <ul class="detail-list">
@@ -85,7 +90,7 @@
 
       <figure class="robot-hero">
         <img src="assets/move-to-play/schematic.webp" alt="Schematic of the IR-triggered relay switch closure: IR receiver module on D2, relay module on D8, relay contacts in parallel with the toy's original switch">
-        <figcaption>Fig. 3: The receiver circuit, reverse-engineered from the demo firmware after the event. The relay contacts land in parallel with SW1, the toy's original push switch.</figcaption>
+        <figcaption>Fig. 4: The receiver circuit, reverse-engineered from the demo firmware after the event. The relay contacts land in parallel with SW1, the toy's original push switch.</figcaption>
       </figure>
 
       <h3>Why 300 milliseconds</h3>

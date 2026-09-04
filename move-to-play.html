@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Move-to-Play · Takeru Endo</title>
-  <meta name="description" content="Move-to-Play, Team Fox's entry to the IIA x MedLaunch Make-a-Thon 2026: a shake-activated switch that replaces the pressable button on toys adapted for children with limited motor control. Takeru Endo built the activation demo circuit and firmware.">
+  <meta name="description" content="Move-to-Play, Team Fox's first-place entry to the IIA x MedLaunch Make-a-Thon 2026: a shake-activated switch that replaces the pressable button on toys adapted for children with limited motor control. Takeru Endo built the activation demo circuit and firmware.">
 
   <!-- Font: Inter (SF Pro substitute on non-Apple devices; system SF used on Apple) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
     <header class="detail-hero reveal on-load" style="--delay: 0.08s">
       <span class="eyebrow">Club / 2026</span>
       <h1>Move-to-Play</h1>
-      <p class="lead">Move-to-Play is Team Fox's entry to the <strong>Make-a-Thon 2026</strong>, a one-day design competition run by Innovators in Action and MedLaunch at the University of Illinois. The brief came from IIA's toy adaptation program: find an <strong>alternative activation input</strong> for children who cannot use the large pressable button that adapted toys normally rely on.</p>
+      <p class="lead">Move-to-Play is Team Fox's entry to the <strong>Make-a-Thon 2026</strong>, a one-day design competition run by Innovators in Action and MedLaunch at the University of Illinois. The brief came from IIA's toy adaptation program: find an <strong>alternative activation input</strong> for children who cannot use the large pressable button that adapted toys normally rely on. Our entry took <strong>first place out of seven teams</strong>.</p>
       <p class="lead-sub"><strong>The challenge:</strong> every year IIA and community volunteers adapt dozens of toys for children with cognitive or physical disabilities. The standard adaptation hijacks the toy's single input and wires it to a big button switch. For children with limited voluntary motor control, that button is still out of reach, so the team was asked for a second option that stays cheap, durable, and assemblable by untrained volunteers.</p>
     </header>
 
@@ -42,7 +42,7 @@
       <p class="role"><strong>My role:</strong> I built <strong>the activation demo</strong>: the KiCad trigger circuit and the Arduino firmware that turns a shake into a switch closure at the toy. The concept, CAD, cost model, and presentation were the work of the whole six-person team.</p>
       <div class="snapshot-stats">
         <div class="stat"><span class="num">$4.80</span><span class="lbl">Estimated cost per adapted toy</span></div>
-        <div class="stat"><span class="num">300 ms</span><span class="lbl">Contact closure per trigger event</span></div>
+        <div class="stat"><span class="num">1st place</span><span class="lbl">Of 7 competing teams</span></div>
         <div class="stat"><span class="num">3 stations</span><span class="lbl">Volunteer assembly line, circuit / switch / toy</span></div>
         <div class="stat"><span class="num">1 day</span><span class="lbl">Concept to working demo, 9am to 5pm</span></div>
       </div>
@@ -105,8 +105,8 @@
       <p>Two gaps are worth naming. The demo firmware fires on any decoded frame without checking the command code, so it would need to be gated on a device ID before several adapted toys could share a room. And the event bill of materials priced RF modules while the demo firmware I wrote uses IR, so the link layer was still an open choice when the day ended.</p>
 
       <h3>Reference</h3>
-      <p>The circuit sheet below was reconstructed from the demo firmware after the event, since the hardware was breadboarded on the day and never formally documented. It traces each component back to the line of code that requires it, and lists the known gaps.</p>
-      <a class="btn btn--ghost" href="assets/move-to-play/Move-to-Play-IR-Trigger-Circuit.pdf" target="_blank" rel="noopener noreferrer">Circuit sheet (PDF)</a>
+      <p>The deck below is what the team presented at the end of the day, covering the market need, the limits of the current button adaptation, both demos, the cost model, and the assembly line.</p>
+      <a class="btn btn--ghost" href="assets/move-to-play/Move-to-Play-Slides.pdf" target="_blank" rel="noopener noreferrer">Presentation slides (PDF)</a>
     </section>
 
   </main>

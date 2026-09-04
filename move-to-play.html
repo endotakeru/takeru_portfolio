@@ -65,6 +65,16 @@
         <p><strong>The problem with the button:</strong> the current adaptation embeds a switch inside the toy and runs an external wire to a large pressable button. It works well for many children, but it asks for a deliberate downward press, fixed positioning near the child, and a cable that survives a wheelchair tray. Children with spinal muscular atrophy, cerebral palsy, severe hypertonia, or strong tremors often cannot generate that press, and the team's observation at previous adapt-a-thons was that they tend to flail at or fling the toy instead.</p>
       </div>
 
+      <h3>Choosing who to design for</h3>
+      <p>The first hour went on scope, not electronics. "Children with disabilities" is far too broad to design a single input for, so the team started by writing down the specific conditions a new activator would have to serve, then let that list rule options in and out:</p>
+      <ul class="detail-list">
+        <li><strong>Limited force or voluntary control</strong> &mdash; spinal muscular atrophy, muscular dystrophy, cerebral palsy, paralysis and limb difference. A button needs a deliberate, aimed press these children cannot reliably produce.</li>
+        <li><strong>Involuntary or imprecise movement</strong> &mdash; tremors, ataxia, dyskinesia, dyspraxia. There is plenty of movement here, just not movement that lands on a target. This is the group that pushed us toward motion rather than aim.</li>
+        <li><strong>Restricted range</strong> &mdash; severe hypertonia, contractures and spasticity, arthritis. The input has to come to the child rather than sit at a fixed spot on a tray.</li>
+        <li><strong>Sensory considerations</strong> &mdash; tactile defensiveness, visual impairment, and tic disorders. This last one is why the relay's audible click became a real design question: a repeated sharp click is unpleasant for a child sensitive to sound and can trigger tics, so the noise a switch makes is part of the accessibility problem, not just a side effect.</li>
+      </ul>
+      <p>Two observations from IIA's previous adapt-a-thons shaped it further. Children who cannot work the button often <strong>flail at or fling the toy</strong> instead, which is a usable input signal if you stop treating it as a failed press. And the goal is not uniform: some children want a cognitive challenge, while others simply want to see that they caused something to happen.</p>
+
       <h3>Overview</h3>
       <p>Move-to-Play keeps the same idea of hijacking a toy's single input, but changes what closes it. Instead of a button the child must press, a small transmitter reacts to <strong>motion</strong>: a ball-tilt switch inside it fires whenever the unit is shaken or tipped. That trigger is sent to a receiver hidden in the toy, which briefly closes the toy's original switch contacts. Any gross movement the child can already make becomes a way to activate the toy.</p>
       <p>The design was constrained on three axes from the brief, all of which shaped the electronics: accessible off-the-shelf parts, a build durable enough to be thrown around, and an assembly simple enough for volunteers with no electronics experience.</p>
@@ -88,16 +98,34 @@
         <li><strong>Relay closure, not rewiring.</strong> On each decoded frame the firmware pulses a relay HIGH for 300 ms and then releases it. The relay's contacts sit in parallel with the toy's original push switch, so a trigger reads to the toy exactly like a deliberate button press. Nothing on the toy's own supply is switched, and the toy's internal wiring is untouched apart from the two wires already exposed during a normal adaptation.</li>
       </ul>
 
-      <figure class="robot-hero">
-        <img src="assets/move-to-play/schematic.webp" alt="Schematic of the IR-triggered relay switch closure: IR receiver module on D2, relay module on D8, relay contacts in parallel with the toy's original switch">
-        <figcaption>Fig. 4: The receiver circuit, reverse-engineered from the demo firmware after the event. The relay contacts land in parallel with SW1, the toy's original push switch.</figcaption>
+      <figure class="robot-hero robot-hero--wide">
+        <img src="assets/move-to-play/schematic.webp" alt="KiCad schematic of both demos: Demo 1 with a shake ball switch and LED off a power module, Demo 2 with a TSOP38238 IR receiver on D2 and an SRD-05VDC-SL-C relay driven from D8 through a 2N3904, its contacts landing on the adapted toy's switch">
+        <figcaption>Fig. 4: Both demos drawn up in KiCad. Demo 1 is the shake trigger; Demo 2 puts the TSOP38238 on D2 and drives the relay from D8 through a 2N3904, with the contacts landing on the toy's own switch terminals (J2).</figcaption>
       </figure>
 
-      <h3>Why 300 milliseconds</h3>
-      <p>The pulse length is the one number in the firmware that had to be chosen rather than derived. Toys in this class take a momentary input, so the closure has to be long enough to register as a press but short enough that a single shake does not read as a held button. 300 ms sits comfortably inside that window and matches the duration of a normal deliberate press. The trade-off is that the pulse blocks the loop: frames arriving during a closure are dropped rather than queued, which in practice debounces a continuous shake into one activation instead of a rapid stutter.</p>
-
       <h3>Cost and assembly</h3>
-      <p>Because the toys are donated and must reach families for free, the team costed every part. The bill of materials came to <strong>$4.80 per toy</strong> across the strap, wireless modules, ball-tilt sensor, battery retainer and coin cell, timer, and 3D printing supply.</p>
+      <p>Because the toys are donated and must reach families for free, the team costed every part before committing to the design.</p>
+
+      <div class="bom">
+        <table>
+          <caption>Estimated cost per adapted toy, as presented.</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Cost per toy</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Velcro strap</td><td>$0.16</td><td>Walmart</td></tr>
+            <tr><td>RF modules</td><td>$1.80</td><td>pcboard</td></tr>
+            <tr><td>Ball-tilt sensor</td><td>$0.25</td><td>ProtoSupplies</td></tr>
+            <tr><td>Battery retainer</td><td>$0.28</td><td>DigiKey</td></tr>
+            <tr><td>3D printing supply</td><td>$1.50</td><td>&mdash;</td></tr>
+            <tr><td>Coin battery</td><td>$0.39</td><td>DigiKey</td></tr>
+            <tr><td>Timer</td><td>$0.42</td><td>Quest</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>Total</td><td>$4.80</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
       <p>Assembly was designed as a three-station line so it can be run by volunteers: one pair installs and powers the receiver and transmitter circuits, one pair attaches the circuit and strap to the enclosure, and one pair opens the toy, exposes the switch, connects the receiver, and closes it back up. Firmware is flashed ahead of time during preparation, so no station needs a computer.</p>
 
       <h3>Where it stands</h3>
@@ -105,8 +133,11 @@
       <p>Two gaps are worth naming. The demo firmware fires on any decoded frame without checking the command code, so it would need to be gated on a device ID before several adapted toys could share a room. And the event bill of materials priced RF modules while the demo firmware I wrote uses IR, so the link layer was still an open choice when the day ended.</p>
 
       <h3>Reference</h3>
-      <p>The deck below is what the team presented at the end of the day, covering the market need, the limits of the current button adaptation, both demos, the cost model, and the assembly line.</p>
-      <a class="btn btn--ghost" href="assets/move-to-play/Move-to-Play-Slides.pdf" target="_blank" rel="noopener noreferrer">Presentation slides (PDF)</a>
+      <p>The deck below is what the team presented at the end of the day, covering the market need, the limits of the current button adaptation, both demos, the cost model, and the assembly line. The Arduino sketch is the firmware from Demo 2, the whole of it: decode a frame, pulse the relay, release.</p>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href="assets/move-to-play/Move-to-Play-Slides.pdf" target="_blank" rel="noopener noreferrer">Presentation slides (PDF)</a>
+        <a class="btn btn--ghost" href="https://github.com/endotakeru/takeru_portfolio/blob/main/assets/move-to-play/IR_transmitter.ino" target="_blank" rel="noopener noreferrer">Arduino sketch (.ino)</a>
+      </div>
     </section>
 
   </main>

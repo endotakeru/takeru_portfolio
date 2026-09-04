@@ -1242,3 +1242,76 @@ body.is-loaded .hero h1 .word {
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   BOM table — costed bill of materials transcribed from a project deck.
+   Tokens only, so it matches every other block on the detail pages.
+   ========================================================================= */
+.bom {
+  margin: 14px 0 24px;
+  overflow-x: auto;
+}
+
+.bom table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.bom caption {
+  caption-side: bottom;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.bom th,
+.bom td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-dashed);
+  text-align: left;
+}
+
+.bom thead th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.bom td:nth-child(2),
+.bom th:nth-child(2) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bom tfoot td {
+  font-weight: 600;
+  color: var(--text-strong);
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+}
+
+@media (max-width: 560px) {
+  .bom table { font-size: 14px; }
+  .bom th, .bom td { padding: 8px 9px; }
+}
+
+/* Row of ghost buttons at the foot of a detail page (slides, source, etc.) */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Wide figure — schematics and other landscape drawings that lose legibility
+   at the default 720px figure width. */
+.robot-hero--wide {
+  max-width: 100%;
+}

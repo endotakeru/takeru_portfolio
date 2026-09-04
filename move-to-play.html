@@ -65,19 +65,20 @@
         <p><strong>The problem with the button:</strong> the current adaptation embeds a switch inside the toy and runs an external wire to a large pressable button. It works well for many children, but it asks for a deliberate downward press, fixed positioning near the child, and a cable that survives a wheelchair tray. Children with spinal muscular atrophy, cerebral palsy, severe hypertonia, or strong tremors often cannot generate that press, and the team's observation at previous adapt-a-thons was that they tend to flail at or fling the toy instead.</p>
       </div>
 
-      <figure class="robot-hero">
-        <img src="assets/move-to-play/signal-chain.webp" alt="Block diagram of the Move-to-Play signal chain: shake, IR frame, demodulator, decode, relay closure, toy activation">
-        <figcaption>Fig. 2: The activation chain. A shake at the transmitter becomes a switch closure across the toy's original contacts, so the toy itself is never rewired.</figcaption>
-      </figure>
-
       <h3>Overview</h3>
       <p>Move-to-Play keeps the same idea of hijacking a toy's single input, but changes what closes it. Instead of a button the child must press, a small transmitter reacts to <strong>motion</strong>: a ball-tilt switch inside it fires whenever the unit is shaken or tipped. That trigger is sent to a receiver hidden in the toy, which briefly closes the toy's original switch contacts. Any gross movement the child can already make becomes a way to activate the toy.</p>
       <p>The design was constrained on three axes from the brief, all of which shaped the electronics: accessible off-the-shelf parts, a build durable enough to be thrown around, and an assembly simple enough for volunteers with no electronics experience.</p>
 
       <h3>The activation demo</h3>
-      <p>My piece was the demo that proves the activation path works end to end. It is a two-part link: a motion-triggered transmitter, and a receiver that drives a relay across the toy's switch.</p>
+      <p>My piece was the demo that proves the activation path works end to end. It is a two-part link: a trigger the child can reach, and a receiver that drives a relay across the toy's switch.</p>
+
+      <figure class="robot-hero">
+        <img src="assets/move-to-play/demo-build.webp" alt="The Demo 1 build: a plush school bus toy wired through a relay module to an Arduino Uno on a prototyping shield, with the IR remote used to trigger it">
+        <figcaption>Fig. 2: The demo I built. The Arduino decodes a trigger, closes the blue relay, and the yellow leads carry that closure to the toy's own switch contacts. The handheld remote stands in for the shake transmitter, which was still a bench circuit at the end of the day.</figcaption>
+      </figure>
+
       <ul class="detail-list">
-        <li><strong>Shake input.</strong> A ball-tilt switch is the sensor. It is a sealed can with a rolling ball that bridges two contacts when tipped, so it needs no amplifier, no calibration, and no code to debounce a threshold. It costs about $0.25 and survives being dropped, which mattered more here than resolution would.</li>
+        <li><strong>Shake input.</strong> The intended sensor is a ball-tilt switch: a sealed can with a rolling ball that bridges two contacts when tipped, so it needs no amplifier, no calibration, and no code to debounce a threshold. It costs about $0.25 and survives being dropped, which mattered more here than resolution would. Within the day it got as far as a bench circuit, so the end-to-end demo used a handheld remote in its place.</li>
         <li><strong>Wireless link.</strong> Keeping the trigger off the toy removes the external cable that gets snagged and disconnected. The demo firmware uses an IR link: the receiver sits on a 38 kHz demodulator and decodes an incoming frame on an interrupt-capable pin.</li>
         <li><strong>Relay closure, not rewiring.</strong> On each decoded frame the firmware pulses a relay HIGH for 300 ms and then releases it. The relay's contacts sit in parallel with the toy's original push switch, so a trigger reads to the toy exactly like a deliberate button press. Nothing on the toy's own supply is switched, and the toy's internal wiring is untouched apart from the two wires already exposed during a normal adaptation.</li>
       </ul>

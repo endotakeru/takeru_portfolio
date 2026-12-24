@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Single Inverted Pendulum · Takeru Endo</title>
-  <meta name="description" content="A cart-pole single inverted pendulum: Lagrangian modeling, PD control design, a Python simulation, Fusion 360 CAD and 3D printing, KiCad electronics, and a 200 Hz Arduino control loop.">
+  <title>Self-Balancing Inverted Pendulum Robot · Takeru Endo</title>
+  <meta name="description" content="A cart-pole single inverted pendulum: Lagrangian modeling, PD control design, Fusion 360 CAD and 3D printing, KiCad electronics, and a 200 Hz Arduino control loop.">
 
   <!-- Font: Inter (SF Pro substitute on non-Apple devices; system SF used on Apple) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,14 +32,14 @@
     <!-- ===================== Detail hero ===================== -->
     <header class="detail-hero reveal on-load" style="--delay: 0.08s">
       <span class="eyebrow">Personal / Summer 2026</span>
-      <h1>Single Inverted Pendulum</h1>
-      <p class="lead">A cart-pole rig that balances a rod upright by sliding a belt-driven cart beneath it. A solo, end-to-end control-systems build: I derived the dynamics, tuned the controller in simulation, then ran it in real time on 3D-printed hardware.</p>
-      <p class="lead-sub">The full stack: <strong>Lagrangian modeling, PD control design, a Python simulation, Fusion 360 CAD and 3D printing, KiCad electronics, and a 200 Hz Arduino loop.</strong></p>
+      <h1>Self-Balancing Inverted Pendulum Robot</h1>
+      <p class="lead">A cart-pole rig that balances a rod upright by sliding a belt-driven cart beneath it. A solo, end-to-end control-systems build: I derived the dynamics and PD gains by hand, then retuned them on 3D-printed hardware running in real time.</p>
+      <p class="lead-sub">The full stack: <strong>Lagrangian modeling, PD control design, Fusion 360 CAD and 3D printing, KiCad electronics, and a 200 Hz Arduino loop.</strong></p>
     </header>
 
     <!-- ===================== Snapshot ===================== -->
     <section class="snapshot reveal on-load" style="--delay: 0.12s" aria-label="Project snapshot">
-      <p class="role"><strong>My role:</strong> Solo project. I derived the equations of motion, designed and tuned the PD controller in a Python simulation, modeled the CAD and 3D-printed the rig, wired the electronics in KiCad, and wrote the real-time Arduino controller.</p>
+      <p class="role"><strong>My role:</strong> Solo project. I derived the equations of motion and PD gains by hand, retuned the gains on hardware, modeled the CAD and 3D-printed the rig, wired the electronics in KiCad, and wrote the real-time Arduino controller.</p>
       <div class="snapshot-stats">
         <div class="stat"><span class="num">±0.5° in 0.7 s</span><span class="lbl">Settles to upright (hardware)</span></div>
         <div class="stat"><span class="num">200 Hz</span><span class="lbl">Fixed-rate real-time control loop</span></div>
@@ -86,14 +86,14 @@
         <div class="eq"><span class="lhs">u(t) =</span><span>( K<sub>p,&theta;</sub>&middot;&theta; + K<sub>d,&theta;</sub>&middot;&theta;&prime; ) + ( K<sub>p,x</sub>&middot;x + K<sub>d,x</sub>&middot;x&prime; )</span><span class="num">(7)</span></div>
         <p class="note">Angle loop (upright) summed with position loop (re-center) into a single cart force.</p>
       </div>
-      <p>I set the angle gains from a damped second-order target (a chosen natural frequency and damping ratio) instead of pure trial and error, then refined them in simulation. The derivative term in each loop is low-pass filtered (&tau;<sub>d</sub> = 0.02 s, about an <strong>8 Hz</strong> cutoff) so sensor noise is not amplified by differentiation.</p>
+      <p>I set the angle gains from a damped second-order target (a chosen natural frequency and damping ratio) by hand instead of pure trial and error, then retuned them on hardware. The derivative term in each loop is low-pass filtered (&tau;<sub>d</sub> = 0.02 s, about an <strong>8 Hz</strong> cutoff) so sensor noise is not amplified by differentiation.</p>
       <figure class="robot-hero">
         <img src="assets/pendulum/fig2-block-diagram.png" alt="Block diagram of the closed-loop feedback system: reference minus sensor feedback forms an error that drives a PD controller, whose proportional and derivative terms sum into the process input">
         <figcaption>Closed-loop architecture: the PD controller acts on the angle error, its output feeding the plant.</figcaption>
       </figure>
 
       <h3>Simulation</h3>
-      <p>Before touching hardware I built a <strong>Python</strong> simulation of the nonlinear plant and controller (SciPy <code>solve_ivp</code> at a 5 ms step, the same rate as the rig). Sweeping the starting angle from <strong>&minus;15° to +15°</strong>, every case recovers to upright with no rail contact and re-centers within <strong>3 to 4 s</strong>.</p>
+      <p>Before hardware testing, the design was checked in a <strong>Python</strong> simulation of the nonlinear plant and controller (SciPy <code>solve_ivp</code> at a 5 ms step, the same rate as the rig). Sweeping the starting angle from <strong>&minus;15° to +15°</strong>, every case recovers to upright with no rail contact and re-centers within <strong>3 to 4 s</strong>.</p>
       <figure class="robot-hero">
         <a href="assets/pendulum/fig9-results.png" target="_blank" rel="noopener noreferrer">
           <img src="assets/pendulum/fig9-results.png" alt="Simulation plots of pendulum angle and cart position versus time for starting angles from minus 15 to plus 15 degrees, all converging to zero">

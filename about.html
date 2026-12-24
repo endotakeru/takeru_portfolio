@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Takeru Endo</title>
-  <meta name="description" content="About Takeru Endo: education, engineering experience, and technical skills.">
+  <meta name="description" content="About Takeru Endo: education, research, engineering experience, and technical skills.">
 
   <!-- Font: Inter (SF Pro substitute on non-Apple devices; system SF used on Apple) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,11 +60,35 @@
         <div class="entry reveal on-scroll" style="--delay: 0s">
           <div class="org">University of Illinois at Urbana-Champaign</div>
           <div class="dates">Expected May 2029</div>
-          <div class="role">B.S. Mechanical Engineering · GPA 4.0 / 4.0</div>
+          <div class="role">BSc in Mechanical Engineering · GPA 3.87 / 4.0</div>
           <div class="place">Grainger College of Engineering, Urbana-Champaign, IL</div>
           <ul class="desc">
-            <li>Dean's List, all semesters.</li>
-            <li>Relevant coursework: Computer-Aided Design, Design for Manufacturability, Statics, Linear Algebra with Computational Applications, Differential Equations.</li>
+            <li>Dean's List</li>
+            <li>Relevant coursework: Computer-Aided Design, Design for Manufacturing, Statics, Linear Algebra, Differential Equations</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== Research ===================== -->
+    <section class="research" aria-labelledby="research-heading">
+      <div class="section-head reveal on-scroll">
+        <h2 id="research-heading">Research</h2>
+      </div>
+
+      <div class="entry-list">
+
+        <div class="entry reveal on-scroll" style="--delay: 0s">
+          <div class="org">Energy Transport Research Lab</div>
+          <div class="dates">Sep 2026 – Present</div>
+          <div class="role">Undergraduate Researcher · Multi-Electrode Frost Sensing on AC Heat Exchangers</div>
+          <div class="place">Urbana-Champaign, IL</div>
+          <ul class="desc">
+            <li>Presented at URSA Symposium.</li>
+            <li>Built a multiplexing circuit so one instrument reads two frost-sensing electrodes, keeping noise low at ~1% of a frost signal.</li>
+            <li>Wrote and validated Python data acquisition software to autonomously run a lab instrument, logging 2 frost sensors every 15 s.</li>
+            <li>Designed and ran a controlled humidity test, syncing humidity logs to sensor data, and caught moist air producing a false frost signal ~75% the size of real frost.</li>
           </ul>
         </div>
 
@@ -82,40 +106,39 @@
         <div class="entry reveal on-scroll" style="--delay: 0s">
           <div class="org">Servo-Actuated Disc-Brake Motor Dynamometer</div>
           <div class="dates">Jul 2026 – Present</div>
-          <div class="role">Benchtop motor efficiency test stand</div>
+          <div class="role">Benchtop motor test stand</div>
           <div class="place">Urbana-Champaign, IL</div>
           <ul class="desc">
-            <li>Designed a ~$500 benchtop dynamometer measuring small DC / BLDC motor efficiency, sizing a Ø12 mm 6061-T6 strain-gauged flexure to 5 N·m working and 15 N·m limit at a safety factor of 3.</li>
-            <li>Engineered the sensing schematic across 4 hierarchical KiCad sheets: a 350 Ω full bridge on a 24-bit HX711, a 30-slot interrupt tachometer, and an INA226 on a 15 mΩ 4-terminal Kelvin shunt.</li>
-            <li>Programming an 8-module C++ firmware on an Arduino Uno R4 running a 20 Hz PI torque-hold loop with anti-windup, plus a threaded Python DAQ sweeping torque setpoints with stall detection.</li>
+            <li>Designed a motor test stand in SolidWorks around standard bike disc brakes, using 90% off-the-shelf parts to stay under $500.</li>
+            <li>Sized an aluminum torque-sensing rod for 5 N·m with a 3x safety margin using SolidWorks FEA and a mesh convergence study.</li>
+            <li>Programmed real-time C++ brake control and drew its KiCad schematic, with a torque overload shutoff to protect the test stand.</li>
           </ul>
           <div class="stack">
-            <span class="chip">SOLIDWORKS</span>
+            <span class="chip">SolidWorks</span>
             <span class="chip">FEA</span>
             <span class="chip">DFM</span>
-            <span class="chip">KiCad</span>
+            <span class="chip">3D Printing</span>
             <span class="chip">Python</span>
             <span class="chip">C++</span>
+            <span class="chip">KiCad</span>
             <span class="chip">Embedded Systems</span>
             <span class="chip">Sensors</span>
-            <span class="chip">3D Printing</span>
           </div>
         </div>
 
         <div class="entry reveal on-scroll" style="--delay: 0.06s">
-          <div class="org">Cart-Pole Single Inverted Pendulum: Controls, Simulation &amp; Embedded Systems</div>
+          <div class="org">Self-Balancing Inverted Pendulum Robot</div>
           <div class="dates">May – Jun 2026</div>
           <div class="role">Self-balancing cart-pole control system</div>
           <div class="place">Urbana-Champaign, IL</div>
           <ul class="desc">
-            <li>Derived the cart-pole's nonlinear dynamics via Lagrange's method and linearized to a state-space model, exposing an unstable +7.19 rad/s right-half-plane pole and setting dual-loop PD gains analytically from a target damping ratio and natural frequency.</li>
-            <li>Programmed a 200 Hz real-time PD controller in C++ on an Arduino Uno, fusing a 10-bit P3022 angle encoder, 6× oversampled, with stepper step-count dead-reckoning to drive a DRV8825 / NEMA 17 actuator, recovering ±7° tilts and settling to ±0.5° in ~0.7 s.</li>
-            <li>Fabricated the rig from Fusion 360 CAD: 3D-printed PLA on a 0.540 m aluminum T-slot rail with GT2 belt drive, plus a KiCad circuit with a 72.3 Hz RC anti-alias filter sized to the 100 Hz Nyquist limit, then validated it against a SciPy RK45 nonlinear simulation with ±15° recovery.</li>
+            <li>Solo-designed and 3D-printed all custom parts in Fusion 360, using test prints to remove play that caused sensor noise and sag.</li>
+            <li>Derived the dynamics and PD gains by hand, then retuned on hardware for a stepper motor, balancing a pendulum from a 7° lean.</li>
+            <li>Wrote a 200 Hz Arduino controller that filters its sensor inputs and recenters the cart, settling within 0.5° of upright in 0.7 s.</li>
           </ul>
           <div class="stack">
             <span class="chip">Fusion 360</span>
             <span class="chip">KiCad</span>
-            <span class="chip">Python</span>
             <span class="chip">C++</span>
             <span class="chip">Embedded Systems</span>
             <span class="chip">Control Systems</span>
@@ -124,6 +147,25 @@
         </div>
 
         <div class="entry reveal on-scroll" style="--delay: 0.12s">
+          <div class="org">Move-to-Play: Shake-Activated Toy Switch</div>
+          <div class="dates">2026</div>
+          <div class="role">Make-a-Thon, 1st place</div>
+          <div class="place">Urbana-Champaign, IL</div>
+          <ul class="desc">
+            <li>Won 1st place by prototyping an assistive shake switch that lets kids with motor impairments play with toys without a button.</li>
+            <li>Built the KiCad circuit and Arduino firmware as 1 of 2 engineers, from meeting the team to final demo in under 8 hours.</li>
+            <li>Held BOM cost to $4.80 per toy using basic makerspace parts, planning a 3-station assembly line untrained volunteers can run.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">Onshape</span>
+            <span class="chip">KiCad</span>
+            <span class="chip">Circuit Design</span>
+            <span class="chip">3D Printing</span>
+            <span class="chip">Sensors</span>
+          </div>
+        </div>
+
+        <div class="entry reveal on-scroll" style="--delay: 0.18s">
           <div class="org">Mechanical Design &amp; GD&amp;T Study: Collapsible Desk System, ME 170</div>
           <div class="dates">Fall 2025</div>
           <div class="role">Recessed LED lighting module design &amp; DFM study</div>
@@ -155,26 +197,44 @@
       <div class="entry-list">
 
         <div class="entry reveal on-scroll" style="--delay: 0s">
-          <div class="org">Illinois Space Society, NASA Human Lander Challenge</div>
-          <div class="dates">2025 – 2026</div>
-          <div class="role">Undergraduate Mechanical Engineer</div>
+          <div class="org">i-MADE (Illinois Medical Advancements using Design and Technology)</div>
+          <div class="dates">2026 – Present</div>
+          <div class="role">Design Engineer · Stealth Project</div>
           <div class="place">Urbana-Champaign, IL</div>
           <ul class="desc">
-            <li>Modeled the full Fusion 360 CAD assembly for a passive capillary-action collar — a split-clamshell cryogenic pipeline junction with a housing, flanges, an aluminum-mesh capillary ring, and sensor and outlet layout — as one of the primary CAD engineers on a 13-member interdisciplinary team.</li>
-            <li>Reduced propellant leak rate in simulation by 41.9% at 10 kPa and passively sealed leaks at 0 W below 7.2 kPa, slowing leak velocity from 4.30 to 2.25 m/s.</li>
-            <li>Produced the leak-capture animation for the proposal video, showing capillary isolation at the pipeline junction.</li>
+            <li>Researched noise and reuse trade-offs of dry vs. gel electrodes for a device that detects muscle fatigue and poor form.</li>
+            <li>Ran a trade study of 3 mounting layouts for comfort and repairability, choosing a fabric sleeve pocket with a swappable board.</li>
           </ul>
         </div>
 
         <div class="entry reveal on-scroll" style="--delay: 0.06s">
-          <div class="org">VEX Robotics (High School), Teams 66659A · 871X · 8889X</div>
+          <div class="org">Attune, VR Neurofeedback for ADHD (NSF I-Corps)</div>
+          <div class="dates">2026 – Present</div>
+          <div class="role">Hardware Engineer</div>
+          <div class="place">Urbana-Champaign, IL</div>
+          <ul class="desc">
+            <li>Prototyped an iPhone-based VR headset from low-cost 3D-printed parts to make EEG-based ADHD therapy more accessible.</li>
+          </ul>
+        </div>
+
+        <div class="entry reveal on-scroll" style="--delay: 0.12s">
+          <div class="org">Illinois Space Society, NASA Human Lander Challenge</div>
+          <div class="dates">2025 – 2026</div>
+          <div class="role">Undergraduate CAD Engineer</div>
+          <div class="place">Urbana-Champaign, IL</div>
+          <ul class="desc">
+            <li>Modeled CAD for a collar that traps leaks at lunar pipeline joints using no power, in a design calculated to cut leaks 41.9%.</li>
+          </ul>
+        </div>
+
+        <div class="entry reveal on-scroll" style="--delay: 0.18s">
+          <div class="org">VEX Robotics, Teams 66659A · 871X · 8889X</div>
           <div class="dates">2021 – 2025</div>
           <div class="role">Lead Robotics Engineer &amp; Team Captain</div>
           <div class="place">Lexington, MA</div>
           <ul class="desc">
-            <li>Captained 2 of 3 VEX teams across 4 seasons, directing CAD, subsystem integration, and build scheduling for 10 robots from concept to competition.</li>
-            <li>Engineered a full V5 robot in Onshape: 6-wheel 450 RPM drivetrain, two-stage flex-wheel intake, locking mobile-goal clamp, wall-stake scorer, and odometry pod, within an 18-inch, 88 W, 13.2 lb envelope.</li>
-            <li>Secured a #1 division seed and a division-semifinal finish at the VEX World Championship, plus 20+ regional, national, and international awards including Tournament Champion and Robot Skills Champion.</li>
+            <li>Captained 2 teams over 4 seasons and built 10 robots, earning 20 awards and 3 VEX World Championship qualifications.</li>
+            <li>Iterated robot mechanisms in CAD through ~3 redesigns per season from match testing, earning the Create Award at Worlds.</li>
           </ul>
         </div>
 
@@ -192,41 +252,35 @@
         <div class="skill-group reveal on-scroll" style="--delay: 0s">
           <div class="cat">CAD &amp; Design</div>
           <div class="skill-chips">
-            <span class="chip">SOLIDWORKS</span>
+            <span class="chip">SolidWorks</span>
             <span class="chip">Fusion 360</span>
             <span class="chip">Onshape</span>
             <span class="chip">FEA</span>
-            <span class="chip">Mechanical Design</span>
-            <span class="chip">GD&amp;T (ASME Y14.5M-2018)</span>
+            <span class="chip">GD&amp;T</span>
             <span class="chip">Engineering Drawings</span>
             <span class="chip">DFM</span>
-            <span class="chip">Tolerance Stack-Up</span>
             <span class="chip">BOM</span>
+            <span class="chip">Mechanical Design</span>
+            <span class="chip">Tolerance Stack-Up</span>
           </div>
         </div>
 
         <div class="skill-group reveal on-scroll" style="--delay: 0.06s">
-          <div class="cat">Modeling &amp; Controls</div>
+          <div class="cat">Programming &amp; Controls</div>
           <div class="skill-chips">
             <span class="chip">Python</span>
+            <span class="chip">C++/Arduino</span>
+            <span class="chip">Embedded Systems</span>
+            <span class="chip">Sensors</span>
+            <span class="chip">Feedback Control Systems</span>
+            <span class="chip">PID / PD Control</span>
+            <span class="chip">State-Space Modeling</span>
+            <span class="chip">Lagrangian Dynamics</span>
+            <span class="chip">Odometry</span>
             <span class="chip">NumPy</span>
             <span class="chip">SciPy</span>
             <span class="chip">Matplotlib</span>
-            <span class="chip">State-Space Modeling</span>
-            <span class="chip">Closed-Loop Control</span>
-            <span class="chip">PID / PD Control</span>
-            <span class="chip">Lagrangian Dynamics</span>
-            <span class="chip">Odometry</span>
-          </div>
-        </div>
-
-        <div class="skill-group reveal on-scroll" style="--delay: 0.12s">
-          <div class="cat">Programming &amp; Embedded</div>
-          <div class="skill-chips">
-            <span class="chip">C++</span>
-            <span class="chip">Arduino</span>
             <span class="chip">Java</span>
-            <span class="chip">Embedded Systems</span>
             <span class="chip">Mechatronics</span>
             <span class="chip">Real-Time Control</span>
             <span class="chip">Stepper / Servo Motor Control</span>
@@ -236,14 +290,14 @@
           </div>
         </div>
 
-        <div class="skill-group reveal on-scroll" style="--delay: 0.18s">
-          <div class="cat">Fabrication &amp; Test</div>
+        <div class="skill-group reveal on-scroll" style="--delay: 0.12s">
+          <div class="cat">Fabrication &amp; Testing</div>
           <div class="skill-chips">
             <span class="chip">Rapid Prototyping</span>
-            <span class="chip">PLA 3D Printing</span>
+            <span class="chip">3D Printing</span>
+            <span class="chip">Power Tools</span>
             <span class="chip">Laser Cutting</span>
             <span class="chip">Soldering</span>
-            <span class="chip">Power Tools</span>
             <span class="chip">Hardware Bring-Up &amp; Calibration</span>
           </div>
         </div>

@@ -1337,3 +1337,7 @@ body.is-loaded .hero h1 .word {
   line-height: 1.6;
   color: var(--muted);
 }
+
+.coming-soon .btn {
+  margin-top: 20px;
+}

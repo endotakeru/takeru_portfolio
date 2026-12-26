@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Multi-Electrode Frost Sensing on AC Heat Exchangers · Takeru Endo</title>
-  <meta name="description" content="Multi-Electrode Frost Sensing on AC Heat Exchangers, undergraduate research at the Energy Transport Research Lab.">
+  <title>Multi-Electrode Frost Sensing · Takeru Endo</title>
+  <meta name="description" content="Multi-Electrode Frost Sensing: a circuit and data logger that let several frost sensors share one precision meter, built at the Energy Transport Research Lab.">
 
   <!-- Font: Inter (SF Pro substitute on non-Apple devices; system SF used on Apple) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,14 +32,92 @@
     <!-- ===================== Detail hero ===================== -->
     <header class="detail-hero reveal on-load" style="--delay: 0.08s">
       <span class="eyebrow">Research / Sep 2026 – Present</span>
-      <h1>Multi-Electrode Frost Sensing on AC Heat Exchangers</h1>
-      <p class="lead">Undergraduate Researcher, Energy Transport Research Lab, Urbana-Champaign, IL. Presented at URSA Symposium.</p>
+      <h1>Multi-Electrode Frost Sensing</h1>
+      <p class="lead">Frost on the cold metal fins of refrigerators and air conditioners blocks airflow and wastes energy, but most systems defrost on a fixed timer whether or not frost is there. This project aims to detect the frost directly, using <strong>several small sensors that share one precision meter</strong>.</p>
+      <p class="lead-sub"><strong>Where:</strong> Energy Transport Research Lab, University of Illinois Urbana-Champaign, with Rahat Mahmud Khan and Prof. Nenad Miljkovic. Presented at the URSA Symposium.</p>
     </header>
 
-    <!-- ===================== Work in progress ===================== -->
-    <section class="coming-soon reveal on-scroll" aria-label="Project status">
-      <h2>Coming soon…</h2>
-      <p>This research is still in progress. A full write-up will follow.</p>
+    <!-- ===================== Snapshot ===================== -->
+    <section class="snapshot reveal on-load" style="--delay: 0.12s" aria-label="Project snapshot">
+      <p class="role"><strong>My role:</strong> Undergraduate Researcher. I built and tested the <strong>switching circuit</strong>, wrote the <strong>Python data logger</strong>, ran the single-sensor, two-sensor and humidity tests, and made the URSA poster.</p>
+      <div class="snapshot-stats">
+        <div class="stat"><span class="num">2 sensors</span><span class="lbl">Read by one LCR meter</span></div>
+        <div class="stat"><span class="num">~1 fF</span><span class="lbl">Noise through the switch, about 1% of a frost signal</span></div>
+        <div class="stat"><span class="num">15 s</span><span class="lbl">To log both sensors at two frequencies</span></div>
+        <div class="stat"><span class="num">~75%</span><span class="lbl">Of a frost signal caused by humid air alone (300 kHz)</span></div>
+      </div>
+    </section>
+
+    <!-- ===================== Hero image ===================== -->
+    <figure class="robot-hero reveal on-load" style="--delay: 0.16s">
+      <img src="assets/frost/sensors-on-fins.webp" width="1500" height="1125" alt="Two thin electrode sensors on a clear strip mounted across the front of an aluminum fin array, with labels pointing to the sensors and the fins">
+      <figcaption>The two electrode sensors mounted across the aluminum fin array.</figcaption>
+    </figure>
+
+    <!-- ===================== Content ===================== -->
+    <section class="season reveal on-scroll">
+      <div class="season-head">
+        <h2>Many sensors, one meter <span class="szn-year">· Readout system</span></h2>
+        <span class="robot-name">In progress</span>
+      </div>
+
+      <div class="game-intro">
+        <p><strong>The problem:</strong> frost grows unevenly, so one sensor only reports on its own spot. Covering a heat exchanger takes several, but each reading needs a precision LCR meter, and the lab has one for this project. Can several sensors share it and still pick out frost?</p>
+      </div>
+
+      <h3>How the sensor works</h3>
+      <p>Each sensor is an electrode facing the fins across a small air gap, so the two act like the plates of a capacitor. When frost fills the gap, the capacitance goes up. The change is tiny: published work puts the point where defrosting is needed at about <strong>40 femtofarads (fF)</strong> at 300 kHz, and roughly three times that at 10 kHz. One femtofarad is a millionth of a nanofarad.</p>
+
+      <h3>Sharing the meter</h3>
+      <p>An <strong>Arduino Uno</strong> controls a <strong>CD4053 analog switch</strong> that connects one sensor at a time to a <strong>Keysight E4980AL LCR meter</strong> and grounds the other. My Python logger picks a sensor, waits 0.5 s for it to settle, records it at 10 kHz and 300 kHz, then moves to the next. A full pass runs every 15 s, which is quick next to frost that grows over minutes.</p>
+      <figure class="robot-hero">
+        <a href="assets/frost/circuit.webp" target="_blank" rel="noopener noreferrer">
+          <img src="assets/frost/circuit.webp" width="1500" height="773" loading="lazy" alt="Circuit diagram: the LCR meter drives the fin array, and a CD4053 switch connects sensor 1 to the meter input while sensor 2 is connected to ground">
+        </a>
+        <figcaption>One switch per sensor. The selected sensor reaches the meter and the other is grounded. Frost is drawn to show the idea; none has been grown yet. Click to open full size.</figcaption>
+      </figure>
+
+      <h3>Testing the readout</h3>
+      <p>I tested the system in an enclosed chamber with a chiller cooling the fins and a fan driving air across them. These tests check the measurement itself, before any frost is involved.</p>
+      <ul class="detail-list">
+        <li><strong>Quieter wiring.</strong> Swapping the meter leads, so the meter drives the fins and listens on the sensors, cut the coolant pump's noise at 10 kHz from <strong>49 fF to 0.75 fF</strong>.</li>
+        <li><strong>Low switching noise.</strong> The switch raised the noise from <strong>0.24 fF to 1.08 fF</strong> at 10 kHz, still about 1% of a frost signal. It also adds a fixed offset that the meter can zero out.</li>
+        <li><strong>Repeatable readings.</strong> Two-sensor runs about 10 minutes apart agreed to within about <strong>1 fF</strong> at 10 kHz.</li>
+      </ul>
+      <figure class="robot-hero">
+        <a href="assets/frost/switching-noise.webp" target="_blank" rel="noopener noreferrer">
+          <img src="assets/frost/switching-noise.webp" width="1600" height="988" loading="lazy" alt="Plots of capacitance scatter at 10 kHz: 0.24 fF wired straight to the meter, 1.08 fF through the multiplexer, 1.12 fF with fan and coolant on, and a five-minute run of both sensors">
+        </a>
+        <figcaption>Noise at 10 kHz with and without the switch (top), and both sensors over a five-minute run (bottom). Click to open full size.</figcaption>
+      </figure>
+
+      <h3>Grounding the unused sensor</h3>
+      <p>Leaving the unused sensor disconnected threw off the other sensor's reading by <strong>522 fF</strong> on sensor 1 and <strong>202 fF</strong> on sensor 2 at 10 kHz. The larger error is about four times a frost signal. Grounding the unused sensor removes it, so the circuit always does this.</p>
+      <figure class="robot-hero">
+        <a href="assets/frost/idle-sensor.webp" target="_blank" rel="noopener noreferrer">
+          <img src="assets/frost/idle-sensor.webp" width="1600" height="680" loading="lazy" alt="Bar chart of capacitance at 10 kHz: sensor 1 reads 1,623 fF with its neighbor ungrounded and 1,101 fF grounded; sensor 2 reads 2,003 fF and 1,801 fF">
+        </a>
+        <figcaption>Each sensor's reading with its neighbor left ungrounded and grounded. Click to open full size.</figcaption>
+      </figure>
+
+      <h3>The open problem: humidity</h3>
+      <p>Humid air can fool the sensor. I ran a single-sensor test that raised the humidity from <strong>56% to 79%</strong> with no frost, and lined up the humidity log with the sensor data. The reading rose by <strong>64 fF</strong> at 10 kHz and <strong>30 fF</strong> at 300 kHz. At 300 kHz, that is about 75% of the frost signal.</p>
+      <figure class="robot-hero">
+        <a href="assets/frost/humidity.webp" target="_blank" rel="noopener noreferrer">
+          <img src="assets/frost/humidity.webp" width="1600" height="665" loading="lazy" alt="Line chart of capacitance change against relative humidity from 56 to 79 percent, rising 64 fF at 10 kHz and about 30 fF at 300 kHz, with the 40 fF defrost threshold at 300 kHz marked">
+        </a>
+        <figcaption>Change in capacitance from humidity alone. The dashed 40 fF line applies to the 300 kHz curve. Click to open full size.</figcaption>
+      </figure>
+
+      <h3>Where it stands</h3>
+      <p>The two-sensor breadboard system works, and all data so far is without frost. The next steps are:</p>
+      <ul class="detail-list">
+        <li>Correct for humidity using only the sensor's own readings.</li>
+        <li>Run the first multi-sensor frost test.</li>
+        <li>Expand to four sensors and connect the system to defrost control.</li>
+      </ul>
+
+      <a class="btn btn--ghost" href="assets/frost/URSA-Poster.pdf" target="_blank" rel="noopener noreferrer">URSA poster (PDF)</a>
     </section>
 
   </main>

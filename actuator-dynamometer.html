@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Servo-Actuated Disc-Brake Motor Dynamometer · Takeru Endo</title>
-  <meta name="description" content="A servo-actuated disc-brake dynamometer for testing motors. A personal project, currently in progress.">
+  <meta name="description" content="A benchtop motor dynamometer built around bike disc brakes: SolidWorks CAD, torque-sensor sizing and FEA, KiCad electronics, and C++ speed control. Design complete, fabrication next.">
 
   <!-- Font: Inter (SF Pro substitute on non-Apple devices; system SF used on Apple) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,20 +33,117 @@
     <header class="detail-hero reveal on-load" style="--delay: 0.08s">
       <span class="eyebrow">Personal / Summer 2026 – Present</span>
       <h1>Servo-Actuated Disc-Brake Motor Dynamometer</h1>
-      <p class="lead">A motor test stand built around standard bike disc brakes, designed in SolidWorks.</p>
+      <p class="lead">A benchtop stand that measures how efficient a small motor is. Servos squeeze standard bike disc brakes to load the motor, and a strain-gauged aluminum shaft measures the torque.</p>
+      <p class="lead-sub">The design phase: <strong>SolidWorks CAD, hand calculations and FEA, KiCad electronics, C++ brake control, and Python data tools.</strong> Fabrication is next.</p>
     </header>
 
+    <!-- ===================== Snapshot ===================== -->
+    <section class="snapshot reveal on-load" style="--delay: 0.12s" aria-label="Project snapshot">
+      <p class="role"><strong>My role:</strong> Personal project. I designed the stand in SolidWorks, sized the torque-sensing shaft by hand and with FEA, drew the KiCad schematic, and programmed the brake control.</p>
+      <div class="snapshot-stats">
+        <div class="stat"><span class="num">5 N·m</span><span class="lbl">Working torque, 15 N·m maximum</span></div>
+        <div class="stat"><span class="num">3.6×</span><span class="lbl">Calculated safety factor on the sensing shaft at 15 N·m</span></div>
+        <div class="stat"><span class="num">20 Hz</span><span class="lbl">Speed control loop with torque cutoff</span></div>
+        <div class="stat"><span class="num">$458</span><span class="lbl">Estimated parts cost</span></div>
+      </div>
+    </section>
+
     <!-- ===================== Hero image ===================== -->
-    <figure class="robot-hero reveal on-load" style="--delay: 0.12s">
+    <figure class="robot-hero reveal on-load" style="--delay: 0.16s">
       <img src="assets/dynamometer/hero.webp" alt="SolidWorks render of the actuator dynamometer: a motor under test on the right driving a shaft through an encoder disc and a brake assembly mounted on a machined base plate" width="1050" height="692">
       <figcaption>SolidWorks assembly render of the dynamometer.</figcaption>
     </figure>
 
-    <!-- ===================== Work in progress ===================== -->
-    <section class="coming-soon reveal on-scroll" aria-label="Project status">
-      <h2>Coming soon…</h2>
-      <p>This project is still in progress. A full write-up will follow once the build is complete.</p>
-      <a class="btn btn--ghost" href="https://github.com/endotakeru/Atuator_Dynamometer" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+    <!-- ===================== Content ===================== -->
+    <section class="season reveal on-scroll">
+      <div class="season-head">
+        <h2>Measuring motor efficiency <span class="szn-year">· design phase</span></h2>
+        <span class="robot-name">Not yet built</span>
+      </div>
+
+      <div class="game-intro">
+        <p><strong>The problem:</strong> a motor's efficiency changes with speed and load, and a small motor's listing rarely shows how. Finding out means loading the motor in a controlled way while measuring torque, speed, voltage and current together. This stand is designed to do that for under <strong>$500</strong>. Everything below is calculated or simulated. Nothing has been machined or tested yet.</p>
+      </div>
+
+      <h3>How it works</h3>
+      <p>The motor spins a <strong>160 mm bike brake rotor</strong>. Two calipers grip the rotor and try to turn with it, but they are held back only by an aluminum shaft clamped to a fixed wall. Braking twists that shaft slightly, and strain gauges read the twist as torque. A slotted disc measures speed, and a power sensor measures what the motor draws.</p>
+      <div class="equation" aria-label="Efficiency equation">
+        <div class="eq"><span class="lhs">&eta; =</span><span>P<sub>out</sub> / P<sub>in</sub> = (2&pi;NT / 60) / (V&middot;I)</span><span class="num">(1)</span></div>
+        <p class="note">Mechanical power out (speed <var>N</var> in rpm, torque <var>T</var>) over electrical power in (voltage <var>V</var>, current <var>I</var>).</p>
+      </div>
+      <figure class="robot-hero">
+        <a href="assets/dynamometer/layout.webp" target="_blank" rel="noopener noreferrer">
+          <img src="assets/dynamometer/layout.webp" alt="Numbered side view of the dynamometer: motor, wall, coupler, bearing walls, speed disc, brake rotor and calipers, torque-sensing shaft and fixed wall on one base plate" width="1400" height="1125" loading="lazy">
+        </a>
+        <figcaption>Side view. Motor (1), coupler (3), speed disc (5), rotor (8), calipers (9), torque-sensing shaft (13), fixed wall (14). Click to open full size.</figcaption>
+      </figure>
+
+      <h3>Mechanical design</h3>
+      <p>The stand sits on a <strong>400 &times; 120 mm</strong> base plate, and the motor wall slides in slots to fit different motors. The two calipers mount on opposite sides of the rotor so their side loads cancel, each pulled by its own <strong>20 kg&middot;cm servo</strong>. Loaded parts are aluminum or steel, and the walls that only hold bearings are 3D-printed PETG. Of the 22 lines on the parts list, 20 are off the shelf.</p>
+      <figure class="robot-hero">
+        <img src="assets/dynamometer/brake.webp" alt="SolidWorks render of the brake housing plate with two bike calipers mounted on opposite edges and a servo at each end" width="1200" height="1162" loading="lazy">
+        <figcaption>Brake housing with two calipers and their servos.</figcaption>
+      </figure>
+
+      <h3>Torque-sensing shaft</h3>
+      <p>This shaft has to be thin enough to twist measurably and strong enough to survive the maximum load. I sized a <strong>12 mm 6061-T6</strong> shaft by hand:</p>
+      <div class="equation" aria-label="Torque shaft stress and strain equations">
+        <div class="eq"><span class="lhs">&tau; =</span><span>16T / &pi;D<sup>3</sup> = 44.2 MPa</span><span class="num">(2)</span></div>
+        <div class="eq"><span class="lhs">&epsilon;<sub>45&deg;</sub> =</span><span>&tau; / 2G = 850 &micro;&epsilon;</span><span class="num">(3)</span></div>
+        <p class="note">At 15 N&middot;m, with <var>D</var> = 12 mm and <var>G</var> = 26 GPa. Gauges mount at 45&deg;, where torsion strains the surface most.</p>
+      </div>
+      <figure class="robot-hero">
+        <a href="assets/dynamometer/fea-stress.webp" target="_blank" rel="noopener noreferrer">
+          <img src="assets/dynamometer/fea-stress.webp" alt="SolidWorks Simulation stress plot of the torque-sensing shaft: even green along the body with a thin red band at the fixed end" width="1200" height="884" loading="lazy">
+        </a>
+        <figcaption>SolidWorks FEA at 15 N·m: even stress along the shaft, with the peak at the fixed end. Click to open full size.</figcaption>
+      </figure>
+
+      <p>The mesh study passed its 5% limit at <strong>955 &micro;&epsilon;</strong>, but that did not match the hand calculation because the default FEA plot shows <em>equivalent</em> strain, which is not what a gauge measures. Along the gauge direction, the model gives <strong>853 &micro;&epsilon;</strong>, within 0.4% of the hand result.</p>
+      <figure class="robot-hero">
+        <a href="assets/dynamometer/strain-convergence.svg" target="_blank" rel="noopener noreferrer">
+          <img src="assets/dynamometer/strain-convergence.svg" alt="Chart of strain against mesh size: gauge-direction strain stays flat near 850 microstrain while equivalent strain climbs from 741 to 950" width="504" height="259" loading="lazy">
+        </a>
+        <figcaption>Gauge-direction strain (blue) stays near 853 &micro;&epsilon;, while equivalent strain (orange) increases as the mesh gets finer. Click to open full size.</figcaption>
+      </figure>
+
+      <h3>Speed control and torque cutoff</h3>
+      <p>The C++ firmware runs on an <strong>Arduino Uno R4 Minima</strong> at 20 Hz. It squeezes the brake until the motor slows to a set speed, then records the torque needed to hold it there. Repeating this over a list of speeds gives the motor's full torque and efficiency curves.</p>
+      <ul class="detail-list">
+        <li>At <strong>5 N&middot;m</strong> the controller eases the brake off until torque drops back under the limit.</li>
+        <li>At <strong>15 N&middot;m</strong>, or if the torque reading is lost, it releases the brake completely.</li>
+        <li>Python tools run the sweep, fit the torque calibration from hanging weights, and plot the results.</li>
+      </ul>
+
+      <h3>Electronics</h3>
+      <p>The KiCad schematic has a top sheet and four sub-sheets. Four gauges in a <strong>full Wheatstone bridge</strong> feed an HX711 24-bit converter, and an INA226 reads motor voltage and current. The servos run from their own fused 6 V supply to keep current spikes off the Arduino.</p>
+      <figure class="robot-hero">
+        <a href="assets/dynamometer/schematic-top.svg" target="_blank" rel="noopener noreferrer">
+          <img src="assets/dynamometer/schematic-top.svg" alt="Top-level KiCad schematic: Arduino Uno R4 Minima connected to torque, speed, servo and motor power sub-sheets" width="1813" height="1196" loading="lazy">
+        </a>
+        <figcaption>Top-level KiCad schematic. Click to open full size.</figcaption>
+      </figure>
+      <figure class="robot-hero">
+        <a href="assets/dynamometer/schematic-torque.svg" target="_blank" rel="noopener noreferrer">
+          <img src="assets/dynamometer/schematic-torque.svg" alt="KiCad torque sub-sheet: four strain gauges in a Wheatstone bridge wired to an HX711 module" width="888" height="555" loading="lazy">
+        </a>
+        <figcaption>Torque sub-sheet: strain-gauge bridge and HX711. Click to open full size.</figcaption>
+      </figure>
+
+      <h3>What's next</h3>
+      <p>These items need to be fixed before ordering parts:</p>
+      <ul class="detail-list">
+        <li>Match the servo pins and current-shunt value between the schematic, parts list and firmware.</li>
+        <li>Choose a coupler rated for the full 15 N&middot;m.</li>
+        <li>Improve speed resolution for slow gear motors.</li>
+        <li>Run FEA on the two remaining hubs, and measure the real caliper's clamping force.</li>
+      </ul>
+      <p>After that comes machining, assembly, calibration with known weights, and a first sweep on a 12 V gear motor.</p>
+
+      <div class="actions" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;">
+        <a class="btn btn--ghost" href="assets/dynamometer/Dynamometer-Pre-Fabrication-Report.pdf" target="_blank" rel="noopener noreferrer">Pre-fabrication report (PDF)</a>
+        <a class="btn btn--ghost" href="https://github.com/endotakeru/Atuator_Dynamometer" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+      </div>
     </section>
 
   </main>

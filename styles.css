@@ -1320,6 +1320,12 @@ body.is-loaded .hero h1 .word {
   margin-top: 14px;
 }
 
+/* Page intros are centered, so buttons there are too. */
+.detail-hero .btn-row {
+  justify-content: center;
+  margin-top: 24px;
+}
+
 /* Wide figure — schematics and other landscape drawings that lose legibility
    at the default 720px figure width. */
 .robot-hero--wide {

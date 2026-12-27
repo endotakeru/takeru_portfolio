@@ -129,8 +129,7 @@
       <p>Assembly was designed as a three-station line so it can be run by volunteers: one pair installs and powers the receiver and transmitter circuits, one pair attaches the circuit and strap to the enclosure, and one pair opens the toy, exposes the switch, connects the receiver, and closes it back up. Firmware is flashed ahead of time during preparation, so no station needs a computer.</p>
 
       <h3>Where it stands</h3>
-      <p>This was a one-day competition, so what exists is a working demo of the activation path and a costed design, not a finished product. The intended next steps were a prototype finished before IIA's Adapt-a-Thon, and feedback from special education teachers and parents to drive durability and fit.</p>
-      <p>Two gaps are worth naming. The demo firmware fires on any decoded frame without checking the command code, so it would need to be gated on a device ID before several adapted toys could share a room. And the event bill of materials priced RF modules while the demo firmware I wrote uses IR, so the link layer was still an open choice when the day ended.</p>
+      <p>This was a one-day competition, and it ended with a working demo of the activation path and a costed design. The intended next steps were a prototype finished before IIA's Adapt-a-Thon, and feedback from special education teachers and parents to drive durability and fit.</p>
 
       <h3>Reference</h3>
       <p>The deck below is what the team presented at the end of the day, covering the market need, the limits of the current button adaptation, both demos, the cost model, and the assembly line. The Arduino sketch is the firmware from Demo 2, the whole of it: decode a frame, pulse the relay, release.</p>

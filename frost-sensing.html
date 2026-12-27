@@ -44,7 +44,7 @@
         <div class="stat"><span class="num">2 sensors</span><span class="lbl">Read by one LCR meter</span></div>
         <div class="stat"><span class="num">~1 fF</span><span class="lbl">Noise through the switch, about 1% of a frost signal</span></div>
         <div class="stat"><span class="num">15 s</span><span class="lbl">To log both sensors at two frequencies</span></div>
-        <div class="stat"><span class="num">~75%</span><span class="lbl">Of a frost signal caused by humid air alone (300 kHz)</span></div>
+        <div class="stat"><span class="num">49 &rarr; 0.75 fF</span><span class="lbl">Coolant pump noise cut by rewiring (10 kHz)</span></div>
       </div>
     </section>
 
@@ -74,7 +74,7 @@
         <a href="assets/frost/circuit.webp" target="_blank" rel="noopener noreferrer">
           <img src="assets/frost/circuit.webp" width="1500" height="773" loading="lazy" alt="Circuit diagram: the LCR meter drives the fin array, and a CD4053 switch connects sensor 1 to the meter input while sensor 2 is connected to ground">
         </a>
-        <figcaption>One switch per sensor. The selected sensor reaches the meter and the other is grounded. Frost is drawn to show the idea; none has been grown yet. Click to open full size.</figcaption>
+        <figcaption>One switch per sensor. The selected sensor reaches the meter and the other is grounded. Frost is drawn to show the idea. Click to open full size.</figcaption>
       </figure>
 
       <h3>Testing the readout</h3>
@@ -100,7 +100,7 @@
         <figcaption>Each sensor's reading with its neighbor left ungrounded and grounded. Click to open full size.</figcaption>
       </figure>
 
-      <h3>The open problem: humidity</h3>
+      <h3>How humidity affects the reading</h3>
       <p>Humid air can fool the sensor. I ran a single-sensor test that raised the humidity from <strong>56% to 79%</strong> with no frost, and lined up the humidity log with the sensor data. The reading rose by <strong>64 fF</strong> at 10 kHz and <strong>30 fF</strong> at 300 kHz. At 300 kHz, that is about 75% of the frost signal.</p>
       <figure class="robot-hero">
         <a href="assets/frost/humidity.webp" target="_blank" rel="noopener noreferrer">

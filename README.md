@@ -31,7 +31,7 @@ python -m http.server 8000
   Tabs: **Projects** and **About** (the original "Contact" tab was removed).
 - **Hero** — circular avatar, a heading that reveals **word-by-word with a
   blur-in stagger**, and bio text + buttons that fade up.
-- **Projects** — responsive 2-column card grid; cards lift and the thumbnail
+- **Projects** — responsive 3-column card grid; cards lift and the thumbnail
   de-saturates → full color on hover.
 - **Scroll reveals** — below-the-fold content fades up as it enters the
   viewport (via `IntersectionObserver`), with per-item stagger.

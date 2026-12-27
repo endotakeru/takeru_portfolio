@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ME 270: Snap-Fit Ring Case Enclosure · Takeru Endo</title>
+  <meta name="description" content="ME 270 Project 2 at UIUC: a two-piece 3D-printed enclosure with a snap-fit lid, from 20 concepts to drawings, a printed prototype and a cost estimate.">
+
+  <!-- Font: Inter (SF Pro substitute on non-Apple devices; system SF used on Apple) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===================== Navigation ===================== -->
+  <nav class="site-nav" aria-label="Primary">
+    <a class="nav-link" href="index.html" aria-current="page">
+      <span class="label">Projects<span class="underline"></span></span>
+    </a>
+    <a class="nav-link" href="about.html">
+      <span class="label">About<span class="underline"></span></span>
+    </a>
+  </nav>
+
+  <main class="container">
+
+    <a class="back-link reveal on-load" href="index.html" style="--delay: 0s">← Projects</a>
+
+    <!-- ===================== Detail hero ===================== -->
+    <header class="detail-hero reveal on-load" style="--delay: 0.08s">
+      <span class="eyebrow">Class / Fall 2026</span>
+      <h1>ME 270: Snap-Fit Ring Case Enclosure</h1>
+      <p class="lead">The second project in ME 270 at the University of Illinois. Our team designed a two-piece plastic box with a snap-fit lid to hold a ring case, then printed and measured a prototype.</p>
+      <p class="lead-sub">This page covers <strong>concept selection, the snap-fit calculation, drawings, printing and cost.</strong></p>
+    </header>
+
+    <!-- ===================== Snapshot ===================== -->
+    <section class="snapshot reveal on-load" style="--delay: 0.12s" aria-label="Project snapshot">
+      <p class="role"><strong>My role:</strong> On a four-person team, I developed and revised the product design specification and the part drawings, manufactured the prototype, and helped with the CAD.</p>
+      <div class="snapshot-stats">
+        <div class="stat"><span class="num">20 &rarr; 1</span><span class="lbl">Concepts narrowed with Pugh matrices</span></div>
+        <div class="stat"><span class="num">0.72%</span><span class="lbl">Clip strain, against a 1.5% ABS limit</span></div>
+        <div class="stat"><span class="num">4 of 4</span><span class="lbl">Measured dimensions within &plusmn;0.010 in</span></div>
+        <div class="stat"><span class="num">$102.97</span><span class="lbl">Estimated cost per unit in ABS</span></div>
+      </div>
+    </section>
+
+    <!-- ===================== Hero image ===================== -->
+    <figure class="robot-hero reveal on-load" style="--delay: 0.16s">
+      <img src="assets/me270/enclosure-prototype.webp" alt="White 3D-printed ring case enclosure, closed, with engraved lettering on the lid" width="1170" height="878">
+      <figcaption>The PLA prototype, closed.</figcaption>
+    </figure>
+
+    <!-- ===================== Content ===================== -->
+    <section class="season reveal on-scroll">
+      <div class="season-head">
+        <h2>Designing the enclosure <span class="szn-year">· Project 2</span></h2>
+        <span class="robot-name">Team: The Manufacturers</span>
+      </div>
+
+      <div class="game-intro">
+        <p><strong>The brief:</strong> design a small plastic box that protects a <strong>2.5 &times; 1.875 &times; 0.625 in</strong> ring case for a gift shop. The case must sit at least <strong>0.125 in</strong> from every wall, the lid must be held by a snap fit only, and the box must fit within 3.5 &times; 2.875 &times; 1.625 in. The order asked for one prototype and a quote for 500 units. The shop is fictional and was set up for the class.</p>
+      </div>
+
+      <h3>Choosing the design</h3>
+      <p>The team sketched <strong>20</strong> concepts, narrowed them to 10 with a Pugh matrix, modeled <strong>5</strong> in CAD, and used a final Pugh matrix to pick one. The selected design scored highest, mainly for how easily it opens.</p>
+      <div class="photo-row">
+        <figure>
+          <img src="assets/me270/enclosure-concept-drawer.webp" alt="CAD model of a drawer and sleeve enclosure concept" width="1000" height="899" loading="lazy">
+          <figcaption>Drawer and sleeve concept, not selected.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/me270/enclosure-concept-pins.webp" alt="CAD model of an enclosure concept with corner pins on the lid" width="765" height="733" loading="lazy">
+          <figcaption>Corner pin concept, not selected.</figcaption>
+        </figure>
+      </div>
+      <h3>Final design</h3>
+      <p>The box has a base and a removable lid held by <strong>four hidden snap clips</strong>, one per side. Corner locators and small pads hold the ring case in place. The outside measures <strong>3.006 &times; 2.381 &times; 1.131 in</strong> with 3 mm walls.</p>
+      <figure class="robot-hero robot-hero--tall">
+        <img src="assets/me270/enclosure-exploded.webp" alt="Exploded CAD view of the lid, ring case and base with four snap clips and corner locators" width="775" height="892" loading="lazy">
+        <figcaption>Exploded view of the lid, ring case and base.</figcaption>
+      </figure>
+      <h3>Snap-fit calculation</h3>
+      <p>The clips taper to half their thickness at the tip, following the Bayer snap-fit guide. The design strain was set to half of the 1.5% limit for ABS so the clips can be used many times without yielding.</p>
+      <div class="equation" aria-label="Snap-fit thickness and strain equations">
+        <div class="eq"><span class="lhs">h =</span><span>1.09 &epsilon;l<sup>2</sup> / y = 1.09(0.0075)(12<sup>2</sup>) / 0.7 = 1.68 mm</span><span class="num">(1)</span></div>
+        <div class="eq"><span class="lhs">&epsilon; =</span><span>yh / 1.09l<sup>2</sup> = (0.7)(1.6) / (1.09 &times; 12<sup>2</sup>) = 0.72%</span><span class="num">(2)</span></div>
+        <p class="note">Clip length <var>l</var> = 12 mm and deflection <var>y</var> = 0.7 mm. The root thickness <var>h</var> was rounded down to 1.6 mm, which gives the strain in (2).</p>
+      </div>
+      <h3>Drawings and GD&amp;T</h3>
+      <p>I drew the assembly, base and lid. The drawings use flatness, parallelism, position, profile and perpendicularity controls, and no tolerance is tighter than the <strong>&plusmn;0.010 in</strong> the printing process can hold.</p>
+      <figure class="robot-hero">
+        <a href="assets/me270/enclosure-drawing-assembly.webp" target="_blank" rel="noopener noreferrer">
+          <img src="assets/me270/enclosure-drawing-assembly.webp" alt="Assembly drawing of the enclosure with a parts list and two section views" width="776" height="592" loading="lazy">
+        </a>
+        <figcaption>Assembly drawing with section views. Click to open full size.</figcaption>
+      </figure>
+      <div class="photo-row">
+        <figure>
+          <a href="assets/me270/enclosure-drawing-base.webp" target="_blank" rel="noopener noreferrer">
+            <img src="assets/me270/enclosure-drawing-base.webp" alt="Dimensioned drawing of the enclosure base with GD&amp;T callouts" width="1294" height="1002" loading="lazy">
+          </a>
+          <figcaption>Base drawing. Click to open full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/me270/enclosure-drawing-lid.webp" target="_blank" rel="noopener noreferrer">
+            <img src="assets/me270/enclosure-drawing-lid.webp" alt="Dimensioned drawing of the enclosure lid with GD&amp;T callouts" width="1129" height="870" loading="lazy">
+          </a>
+          <figcaption>Lid drawing. Click to open full size.</figcaption>
+        </figure>
+      </div>
+      <h3>Designing for 3D printing</h3>
+      <ul class="detail-list">
+        <li>The base prints floor down and the lid prints logo face down, so the visible faces sit flat on the plate.</li>
+        <li>The letters are cut <strong>0.030 in</strong> into the lid instead of raised, so the lid prints with no supports.</li>
+        <li>Printing both parts together takes <strong>3 h 3 min</strong> and 49 g of ABS, 11 minutes faster than printing them separately.</li>
+      </ul>
+      <h3>Prototype</h3>
+      <p>I manufactured the prototype in PLA on a Bambu Lab P2S. It took 1 hour 13 minutes and about 41 g of material. The lid stayed on when the box was shaken, and all four measured dimensions were within the &plusmn;0.010 in tolerance.</p>
+      <div class="photo-row">
+        <figure>
+          <img src="assets/me270/enclosure-open-top.webp" alt="Printed base with four snap clips and corner locators beside the engraved lid" width="1400" height="1050" loading="lazy">
+          <figcaption>Base with clips and corner locators, next to the lid.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/me270/enclosure-open-bottom.webp" alt="Bottom of the printed base beside the inside of the lid with two pads" width="1400" height="1050" loading="lazy">
+          <figcaption>Bottom of the base, next to the inside of the lid.</figcaption>
+        </figure>
+      </div>
+      <div class="bom">
+        <table>
+          <caption>Prototype measurements.</caption>
+          <thead><tr><th scope="col">Dimension</th><th scope="col">Nominal</th><th scope="col">Measured</th></tr></thead>
+          <tbody>
+            <tr><td>Outside length</td><td>3.006 in</td><td>3.002 in</td></tr>
+            <tr><td>Outside width</td><td>2.381 in</td><td>2.384 in</td></tr>
+            <tr><td>Closed height</td><td>1.131 in</td><td>1.138 in</td></tr>
+            <tr><td>Wall thickness</td><td>3.0 mm</td><td>3.04 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Cost</h3>
+      <p>Most of the cost is printer time. Because it does not drop with volume, the report recommended looking at molding for the 500-unit order.</p>
+      <div class="bom">
+        <table>
+          <caption>Estimated cost per enclosure for production in ABS.</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Cost per unit</th></tr></thead>
+          <tbody>
+            <tr><td>Material (49 g ABS)</td><td>$1.72</td></tr>
+            <tr><td>Labor (30 min)</td><td>$25.00</td></tr>
+            <tr><td>Machine time (3.05 h)</td><td>$76.25</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td>$102.97</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="site-footer">
+    <div class="container reveal on-scroll">© 2026 Takeru Endo · <a href="mailto:tendo2@illinois.edu">tendo2@illinois.edu</a></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ME 270: Sand-Cast Bronze Valve Body · Takeru Endo</title>
+  <meta name="description" content="ME 270 Project 1 at UIUC: a bronze valve body redesigned for sand casting, with mold CAD, drawings, GD&T, a cost estimate and a production schedule.">
+
+  <!-- Font: Inter (SF Pro substitute on non-Apple devices; system SF used on Apple) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===================== Navigation ===================== -->
+  <nav class="site-nav" aria-label="Primary">
+    <a class="nav-link" href="index.html" aria-current="page">
+      <span class="label">Projects<span class="underline"></span></span>
+    </a>
+    <a class="nav-link" href="about.html">
+      <span class="label">About<span class="underline"></span></span>
+    </a>
+  </nav>
+
+  <main class="container">
+
+    <a class="back-link reveal on-load" href="index.html" style="--delay: 0s">← Projects</a>
+
+    <!-- ===================== Detail hero ===================== -->
+    <header class="detail-hero reveal on-load" style="--delay: 0.08s">
+      <span class="eyebrow">Class / Fall 2026</span>
+      <h1>ME 270: Sand-Cast Bronze Valve Body</h1>
+      <p class="lead">The first project in ME 270, the design for manufacturing course at the University of Illinois. Our team revised a bronze valve body so it could be sand cast, then designed the mold and estimated the cost and schedule for 400 parts.</p>
+      <p class="lead-sub">This page covers <strong>the casting changes, mold CAD, GD&amp;T, machining plan and cost estimate.</strong></p>
+    </header>
+
+    <!-- ===================== Snapshot ===================== -->
+    <section class="snapshot reveal on-load" style="--delay: 0.12s" aria-label="Project snapshot">
+      <p class="role"><strong>My role:</strong> On a four-person team, I developed and revised the product design specification and the part drawings, helped with the CAD, and communicated with the course TA.</p>
+      <div class="snapshot-stats">
+        <div class="stat"><span class="num">400</span><span class="lbl">Parts in the order</span></div>
+        <div class="stat"><span class="num">$40.43</span><span class="lbl">Estimated cost per part</span></div>
+        <div class="stat"><span class="num">1.015</span><span class="lbl">CAD scale factor for shrinkage</span></div>
+        <div class="stat"><span class="num">17 days</span><span class="lbl">Estimated lead time</span></div>
+      </div>
+    </section>
+
+    <!-- ===================== Hero image ===================== -->
+    <figure class="robot-hero reveal on-load" style="--delay: 0.16s">
+      <img src="assets/me270/valve-drag.webp" alt="CAD render of the drag, the bottom half of the sand mold, showing the valve body cavity and runner" width="727" height="488">
+      <figcaption>CAD render of the drag, the bottom half of the sand mold.</figcaption>
+    </figure>
+
+    <!-- ===================== Content ===================== -->
+    <section class="season reveal on-scroll">
+      <div class="season-head">
+        <h2>Designing the mold <span class="szn-year">· Project 1</span></h2>
+        <span class="robot-name">Team: The Manufacturers</span>
+      </div>
+
+      <div class="game-intro">
+        <p><strong>The brief:</strong> a customer needs <strong>400</strong> bronze valve bodies (part F270-C11) made by sand casting. The mold has to fit inside a <strong>220 &times; 220 &times; 152 mm</strong> envelope, and the team had to deliver the mold CAD, drawings, a cost estimate and a production schedule.</p>
+      </div>
+
+      <h3>Changing the part for casting</h3>
+      <p>The original drawing was revised for sand casting with these changes:</p>
+      <ul class="detail-list">
+        <li>Removed the four 8 mm flange holes. Thin sand pins tend to break when the sand is packed, so the holes are drilled after casting.</li>
+        <li>Added <strong>2&deg; draft</strong> to the port flange faces, bonnet face and bores so the pattern pulls out of the sand cleanly.</li>
+        <li>Increased the internal fillets from R1 to <strong>R3</strong>.</li>
+        <li>Made the 20 mm and 16 mm bores 3 mm smaller in radius, leaving material for the machine shop to bore out.</li>
+        <li>Scaled the whole model by <strong>1.015</strong> because the bronze shrinks as it solidifies.</li>
+      </ul>
+      <div class="equation" aria-label="Shrinkage scale equation">
+        <div class="eq"><span class="lhs">Linear shrinkage =</span><span>4.5% / 3 = 1.5%</span><span class="num">(1)</span></div>
+        <p class="note">Bronze shrinks 4.5% by volume. Dividing by 3 assumes it shrinks evenly in every direction and gives the 1.015 scale factor.</p>
+      </div>
+      <figure class="robot-hero">
+        <a href="assets/me270/valve-drawing.webp" target="_blank" rel="noopener noreferrer">
+          <img src="assets/me270/valve-drawing.webp" alt="Revised engineering drawing of the bronze valve body with six lettered revisions marked" width="833" height="633" loading="lazy">
+        </a>
+        <figcaption>Revised valve body drawing, with each change marked by a letter. Click to open full size.</figcaption>
+      </figure>
+      <h3>Mold design</h3>
+      <p>The mold has a bottom half (drag), a top half (cope) and one sand core. The parting line runs through both the port and bonnet axes, so all the outer flanges pull out without undercuts.</p>
+      <div class="photo-row">
+        <figure>
+          <img src="assets/me270/valve-core.webp" alt="CAD render of the sand core with two horizontal prints and one vertical print" width="745" height="458" loading="lazy">
+          <figcaption>Sand core. It forms both bores and the inner flow cavity in one piece.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/me270/valve-cope.webp" alt="CAD render of the cope, the top half of the sand mold" width="720" height="462" loading="lazy">
+          <figcaption>Cope, the top half of the mold.</figcaption>
+        </figure>
+      </div>
+      <ul class="detail-list">
+        <li><strong>Core prints:</strong> two horizontal prints (26 mm) and one vertical print (22 mm) hold the core in place so it does not float in the liquid metal.</li>
+        <li><strong>Gating:</strong> a 1 : 2 : 2 area ratio from sprue to runner to ingates slows the metal down as it enters the mold, because turbulent bronze forms oxides.</li>
+        <li><strong>Riser:</strong> one 30 mm diameter, 50 mm tall top riser over the heaviest section. It is sized to freeze after the casting so it can keep feeding metal.</li>
+      </ul>
+      <div class="photo-row">
+        <figure>
+          <a href="assets/me270/valve-core-drawing.webp" target="_blank" rel="noopener noreferrer">
+            <img src="assets/me270/valve-core-drawing.webp" alt="Dimensioned drawing of the sand casting core" width="832" height="635" loading="lazy">
+          </a>
+          <figcaption>Core drawing. Click to open full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/me270/valve-drag-drawing.webp" target="_blank" rel="noopener noreferrer">
+            <img src="assets/me270/valve-drag-drawing.webp" alt="Dimensioned drawing of the drag with a section view" width="732" height="565" loading="lazy">
+          </a>
+          <figcaption>Drag drawing. Click to open full size.</figcaption>
+        </figure>
+      </div>
+      <h3>Machining and GD&amp;T</h3>
+      <p>Sand casting is not accurate enough for the sealing faces and bores, so they carry <strong>3 mm</strong> of extra material that is machined off. The process plan is to cut off the riser and gates, face mill the flanges and bonnet, bore the 20 mm and 16 mm holes, then drill the four 8 mm bolt holes with a jig.</p>
+      <ul class="detail-list">
+        <li>Main flange face (datum A): flat within <strong>0.05 mm</strong> so the gasket seals.</li>
+        <li>Stem bore: perpendicular within <strong>0.08 mm</strong> so the stem does not bind.</li>
+        <li>Bolt holes: true position within <strong>0.25 mm</strong> at maximum material condition so they line up with the mating pipe flange.</li>
+      </ul>
+      <h3>Cost and schedule</h3>
+      <p>Material and overhead came from aPriori. Labor, tooling and setup used the project&rsquo;s assumed rates. The total for 400 parts is <strong>$16,172</strong>.</p>
+      <div class="bom">
+        <table>
+          <caption>Estimated casting cost per part for a 400-part run. It does not include a line for outside machining or inspection.</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Cost per part</th></tr></thead>
+          <tbody>
+            <tr><td>Material (cast bronze)</td><td>$11.06</td></tr>
+            <tr><td>Direct labor (20 min)</td><td>$20.00</td></tr>
+            <tr><td>Heating</td><td>$0.20</td></tr>
+            <tr><td>Manufacturing overhead</td><td>$4.12</td></tr>
+            <tr><td>Tooling (two patterns)</td><td>$5.00</td></tr>
+            <tr><td>Molding setup</td><td>$0.05</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td>$40.43</td></tr></tfoot>
+        </table>
+      </div>
+      <p>Cooling time was estimated with Chvorinov&rsquo;s rule at about <strong>8 seconds</strong>, so handling sets the pace. With 15 minutes to remove and clean each part and 5 minutes to pack it, one part takes about 20 minutes. That is about 3 parts per hour, or <strong>17 days</strong> of 8-hour shifts for the order.</p>
+    </section>
+
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="site-footer">
+    <div class="container reveal on-scroll">© 2026 Takeru Endo · <a href="mailto:tendo2@illinois.edu">tendo2@illinois.edu</a></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

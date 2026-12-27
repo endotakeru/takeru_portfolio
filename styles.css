@@ -371,8 +371,8 @@ body.is-loaded .hero h1 .word {
    ========================================================================= */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
 /* hidden by the type filter */
@@ -429,7 +429,8 @@ body.is-loaded .hero h1 .word {
 }
 
 .project-meta .title {
-  font-size: 18px;
+  font-size: 17px;
+  line-height: 1.35;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-strong);
@@ -1180,6 +1181,19 @@ body.is-loaded .hero h1 .word {
 /* =========================================================================
    Responsive
    ========================================================================= */
+/* project cards: 3 per row on desktop, 2 on tablets, 1 on phones */
+@media (max-width: 899.98px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599.98px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 809.98px) {
   body {
     font-size: 16px;
@@ -1187,10 +1201,6 @@ body.is-loaded .hero h1 .word {
 
   main {
     padding-top: 120px;
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr;
   }
 
   .entry {
